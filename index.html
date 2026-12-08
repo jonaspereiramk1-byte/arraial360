@@ -563,8 +563,49 @@
     }
 
     @media (min-width: 1100px) {
+      #passeios .container {
+        max-width: 1460px;
+      }
+
       .tours-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+      }
+
+      .tours-grid .tour-card-media {
+        height: 176px;
+      }
+
+      .tours-grid .tour-body {
+        padding: 16px;
+      }
+
+      .tours-grid .tour-title {
+        font-size: 1.03rem;
+        line-height: 1.28;
+      }
+
+      .tours-grid .tour-desc {
+        font-size: 0.83rem;
+        line-height: 1.48;
+      }
+
+      .tours-grid .tour-feature-item {
+        font-size: 0.8rem;
+      }
+
+      .tours-grid .tour-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-top: 12px;
+      }
+
+      .tours-grid .btn-tour-reserve {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 12px;
+        font-size: 0.85rem;
       }
     }
 
@@ -1207,6 +1248,37 @@
       justify-content: space-between;
     }
 
+    .reviews-cta-wrap {
+      margin-top: 36px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-google-review {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-white);
+      color: var(--sea-deep);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border-hairline);
+      box-shadow: 0 6px 20px rgba(10, 46, 77, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-google-review:hover {
+      transform: translateY(-2px);
+      border-color: var(--sea-azure);
+      box-shadow: 0 10px 26px rgba(10, 46, 77, 0.14);
+    }
+
     .review-stars {
       color: var(--sun-gold);
       font-size: 1.05rem;
@@ -1651,6 +1723,217 @@
       opacity: 1;
     }
 
+    /* CARROSSEL DE FOTOS NOS CARDS & DETALHES EXPANSÍVEIS */
+    .tour-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(7, 42, 66, 0.72);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+      backdrop-filter: blur(4px);
+    }
+
+    .tour-carousel-btn:hover {
+      background: var(--sea-deep);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .tour-carousel-btn.prev { left: 10px; }
+    .tour-carousel-btn.next { right: 10px; }
+
+    .tour-carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      display: flex;
+      gap: 5px;
+      background: rgba(7, 42, 66, 0.55);
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(4px);
+    }
+
+    .tour-carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      padding: 0;
+    }
+
+    .tour-carousel-dot.active {
+      background: #FFFFFF;
+      transform: scale(1.25);
+    }
+
+    .tour-fee-note {
+      font-size: 0.82rem;
+      color: var(--sea-deep);
+      background: var(--sea-mist);
+      border-left: 3px solid var(--sea-caribbean);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .tour-details-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sea-caribbean-dark);
+      margin-bottom: 14px;
+      padding: 4px 0;
+      align-self: flex-start;
+    }
+
+    .tour-details-toggle:hover {
+      color: var(--buoy-coral);
+    }
+
+    .tour-details-toggle svg {
+      transition: transform 0.25s ease;
+    }
+
+    .tour-details-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .tour-extra-details {
+      display: none;
+      background: var(--sand-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .tour-extra-details.open {
+      display: block;
+    }
+
+    .tour-extra-details p + p {
+      margin-top: 8px;
+    }
+
+    /* NOVO SIMULADOR MULTI-ATIVIDADES */
+    .sim-activities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 6px;
+      margin-bottom: 18px;
+    }
+
+    .sim-activities-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sim-activities-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+    }
+
+    .sim-activity-row {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sim-activity-row.selected {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--sun-gold);
+    }
+
+    .sim-activity-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      flex: 1 1 220px;
+    }
+
+    .sim-activity-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sun-gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sim-activity-date {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #FFFFFF;
+      color: var(--sea-deep);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      width: 145px;
+    }
+
+    .sim-activity-date:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .sim-selected-items {
+      list-style: none;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sim-selected-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.9rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(7, 42, 66, 0.08);
+    }
+
+    .sim-selected-item strong {
+      color: var(--sea-deep);
+      font-weight: 700;
+    }
+
+    .sim-selected-item span {
+      color: var(--sea-caribbean-dark);
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 0.84rem;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1710,7 +1993,7 @@
       <a href="#roteiro" class="nav-link mobile-link">Atrações de Arraial</a>
       <a href="#avaliacoes" class="nav-link mobile-link">Avaliações de Clientes</a>
       <a href="#faq" class="nav-link mobile-link">Perguntas Frequentes</a>
-      <a href="#contato" class="nav-link mobile-link">Localização &amp; Contato</a>
+      <a href="#contato" class="nav-link mobile-link">Atendimento &amp; Contato</a>
     </nav>
   </header>
 
@@ -1784,328 +2067,581 @@
       </div>
     </div>
 
-    <!-- SEÇÃO DE PASSEIOS: CATÁLOGO DE AVENTURAS -->
+    <!-- SEÇÃO DE PASSEIOS: CATÁLOGO DE AVENTURAS (10 ATIVIDADES) -->
     <section class="tours-section" id="passeios">
       <div class="container">
         <div class="section-header-editorial">
           <span class="section-kicker">Catálogo de Aventuras</span>
-          <h2 class="section-title">Escolha o seu passeio em Arraial do Cabo</h2>
-          <p class="section-subtitle">Saídas diárias pelo mar e pelas trilhas de areia branca. Selecione o roteiro abaixo para consultar horários e vagas no WhatsApp.</p>
+          <h2 class="section-title">Nossas atividades em Arraial do Cabo e região</h2>
+          <p class="section-subtitle">Passeios de barco, buggy, quadriciclo, lancha, mergulho e bate e volta saindo do Rio. Navegue pelas fotos de cada roteiro e peça seu orçamento pelo WhatsApp.</p>
         </div>
 
         <div class="tours-grid" id="toursContainer">
 
-          <!-- PASSEIO 1: BARCO TRADICIONAL COM TOBOÁGUA -->
+          <!-- 1. PASSEIO DE BUGGY ARUBINHA -->
+          <article class="tour-card">
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/120da1a1-3516-4747-a2e3-cd14eee29b00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/725c2d5f-a171-45e5-7f68-94668f2c4c00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/53047ea0-6bc8-45f1-7dc9-dc379f059d00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/e94ae38f-28b1-4de1-f624-97c5efcf1100/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/66b2784e-7085-4d42-b753-ead704ab6300/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/ee26b63b-91b3-46f4-c1bd-46888bb89200/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/120da1a1-3516-4747-a2e3-cd14eee29b00/public" alt="Passeio de Buggy Arubinha e Caminho de Moisés" class="tour-card-img" loading="lazy">
+              <div class="tour-media-gradient"></div>
+              <div class="tour-duration-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>4h de duração · Até 4 pessoas</span>
+              </div>
+            </div>
+            <div class="tour-body">
+              <h3 class="tour-title">Passeio de Buggy Arubinha</h3>
+              <p class="tour-desc">Conheça a Ponta da Acaíra, uma laguna de água salgada rasa, morna e sem correnteza, com o caminho de areia apelidado de Caminho de Moisés no 2º distrito.</p>
+
+              <span class="tour-highlights-title">Paradas do roteiro</span>
+              <ul class="tour-features-list">
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Lagoa do Kite (disponível apenas na saída das 8h da manhã)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Píer de Monte Alto para banho e fotos na praia lagunar</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Novo Arraial, com coração e balanços frente à laguna</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Ponta da Acaíra / Arubinha: 1h30 para caminhar nas águas quentes</span>
+                </li>
+              </ul>
+
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver regras, capacidade e pagamento</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Exclusividade e capacidade:</strong> O buggy é exclusivo para você, acompanhantes ou família (não compartilhamos com outros clientes). Limite máximo de 4 pessoas, incluindo crianças de colo.</p>
+                <p><strong>Trajeto e estrutura:</strong> Fica a cerca de 28 km (50 min de deslocamento por restinga e areia fofa). Buggys autorizados pela prefeitura e órgãos ambientais, adaptados para atoleiros, com som ambiente e guia profissional. O roteiro pode variar conforme as condições das trilhas.</p>
+                <p><strong>Pagamento do restante:</strong> Dinheiro, Pix ou cartão via link (com taxa da operadora).</p>
+              </div>
+
+              <div class="tour-footer">
+                <div class="tour-price-box">
+                  <span class="price-label">Buggy exclusivo</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
+                </div>
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Passeio%20de%20Buggy%20Arubinha." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                  <span>Pedir Orçamento</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. PASSEIO DE BARCO TOBOÁGUA -->
           <article class="tour-card tour-card--featured-sea">
-            <div class="tour-card-media">
-              <img src="Fotos sessão Catálogo de Aventuras/Passeio de Barco Tradicional com Toboágua.avif" alt="Passeio de Barco Tradicional com Toboágua" class="tour-card-img" loading="lazy">
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/0528fbe3-ddaf-446d-4087-3d7283c40b00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/c0606de4-9211-44b1-2bbe-6c30fd4bc300/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/f80599d7-6b8f-493e-48bf-ca497a610f00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/13170490-cc02-415a-46ac-58042da0f000/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/ed2aba38-b438-4f68-edef-005a23445400/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/6095c33b-b1b6-4e11-74b2-e27ff1708300/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/0528fbe3-ddaf-446d-4087-3d7283c40b00/public" alt="Passeio de Barco Toboágua de 2 andares" class="tour-card-img" loading="lazy">
               <div class="tour-media-gradient"></div>
               <span class="tour-badge">Mais procurado</span>
               <div class="tour-duration-pill">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>3h30 a 4h de duração</span>
+                <span>4h · Embarcação 2 andares (80 lug.)</span>
               </div>
             </div>
             <div class="tour-body">
-              <h3 class="tour-title">Passeio de Barco Tradicional com Toboágua</h3>
-              <p class="tour-desc">Navegue pelas águas claras de Arraial do Cabo com paradas para banho, toboágua direto no mar e bote de apoio para descer na areia.</p>
-              
-              <span class="tour-highlights-title">Roteiro completo</span>
+              <h3 class="tour-title">Passeio de Barco Toboágua</h3>
+              <p class="tour-desc">Embarcação de grande porte e 2 andares limitada a 80 passageiros, equipada com toboágua do 2º piso até a água, balanço e coração decorado para fotos.</p>
+
+              <span class="tour-highlights-title">Roteiro diário</span>
               <ul class="tour-features-list">
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Parada na Ilha do Farol para banho e caminhada (Reserva da Marinha)</span>
+                  <span>Ilha do Farol (desembarque de 50 min a 1h)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Prainhas do Pontal do Atalaia, com a escadaria e a Gruta do Amor</span>
+                  <span>Enseada do Guriri (30 min para snorkel e toboágua)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Praia do Forno, enseada calma para mergulho livre</span>
+                  <span>Prainhas do Pontal do Atalaia (desembarque de 1h, conforme limite de barcos)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Passagem panorâmica pela Fenda de N. Sra., Gruta Azul e Pedra do Gorila</span>
+                  <span>Enseada da Praia do Forno (30 min para toboágua e snorkel)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Toboágua a bordo, bote de apoio, som ambiente e bar</span>
+                  <span>Panorâmicos: Fenda de N. Sra., Gruta Azul, Perfil do Gorila e Pedra do Meteorito</span>
                 </li>
               </ul>
+
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver horários, taxa de embarque e estrutura</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Check-in e embarque:</strong> Check-in às 10h40 e embarque às 11h15 (ordenamento do Porto e vistorias da Capitania dos Portos).</p>
+                <p><strong>Taxa e regras do Porto:</strong> Taxa de embarque do Porto Municipal de <strong>R$ 15,00</strong> (paga no guichê do píer apenas em dinheiro). Proibido embarcar com cooler (decreto municipal).</p>
+                <p><strong>Incluso a bordo:</strong> Água, animador, guia, toboágua no 2º piso, Flex Boat para desembarque, Wi-Fi, som, coletes emergenciais e esportivos, espaguetes/boias e banheiros masculino e feminino.</p>
+                <p><strong>À parte e crianças:</strong> Bar a bordo (espetos e drinks) e fotógrafo terceirizado negociado no dia. Crianças de 0 a 4 anos isentas, 5 a 9 anos meia, 10+ inteira.</p>
+              </div>
 
               <div class="tour-footer">
                 <div class="tour-price-box">
                   <span class="price-label">Vagas e horários</span>
-                  <span class="price-value">Sob consulta</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
                 </div>
-                <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Gostaria+de+informa%C3%A7%C3%B5es+e+vagas+para+o+Passeio+de+Barco+com+Tobo%C3%A1gua." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Passeio%20de%20Barco%20Tobo%C3%A1gua." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                  <span>Reservar Barco</span>
+                  <span>Pedir Orçamento</span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- PASSEIO 2: QUADRICICLO OFF-ROAD 4X4 -->
+          <!-- 3. PASSEIO DE BUGGY ROTEIRO DE 4 PRAIAS -->
           <article class="tour-card">
-            <div class="tour-card-media">
-              <img src="Fotos sessão Catálogo de Aventuras/Passeio de Quadriciclo Off-Road 4x4 2.jpeg" alt="Passeio de Quadriciclo Off-Road 4x4" class="tour-card-img" loading="lazy">
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/2b5f4880-4d32-4b92-b988-a3fbf8872e00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/73b85e59-dc9a-4a3e-3e46-650763908f00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/0b8d1201-3654-445f-4783-39b778c6cf00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/448e1447-4e9c-476a-3eda-d1838f8fea00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/442dc159-6b17-4a0b-b03f-9ec2f77be900/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/4c243b59-ee11-4eaf-4ea3-c74e9cb2d900/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/2b5f4880-4d32-4b92-b988-a3fbf8872e00/public" alt="Passeio de Buggy Roteiro de 4 Praias" class="tour-card-img" loading="lazy">
               <div class="tour-media-gradient"></div>
               <div class="tour-duration-pill">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>2h30 de Trilha Off-Road</span>
+                <span>Manhã ou Tarde · Até 4 pessoas</span>
               </div>
             </div>
             <div class="tour-body">
-              <h3 class="tour-title">Passeio de Quadriciclo Off-Road 4x4</h3>
-              <p class="tour-desc">Pilote um quadriciclo 4x4 automático pelas dunas de areia branca da Praia Grande e trilhas de restinga até a Lagoa de Araruama.</p>
-              
-              <span class="tour-highlights-title">Roteiro completo</span>
+              <h3 class="tour-title">Passeio de Buggy Roteiro de 4 Praias</h3>
+              <p class="tour-desc">Explore o roteiro terrestre tradicional de Arraial do Cabo com motorista autorizado. Ótima opção para a manhã tranquila ou no fim da tarde para o pôr do sol.</p>
+
+              <span class="tour-highlights-title">Roteiro tradicional</span>
               <ul class="tour-features-list">
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Dunas brancas e orla oceânica no Deserto da Praia Grande</span>
+                  <span>Prainha (panorâmico) e Praia do Pontal (enseada de tartarugas)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Trilha de restinga até a Lagoa de Araruama</span>
+                  <span>Praia da Curvinha (coração) e Praia do Foguete</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Vista panorâmica e parada para banho na Praia do Pontal</span>
+                  <span>Lagoa Vermelha, restingas e trilhas</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Treinamento prático com o quadriciclo antes da largada</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Guia acompanhante no percurso e capacetes higienizados</span>
+                  <span>Deserto da Praia Grande (ponto estratégico para fotos e pôr do sol)</span>
                 </li>
               </ul>
 
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver horários e regras do veículo</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Horários disponíveis:</strong> Manhã às 8h ou 10h30; Tarde às 13h30 ou 16h (para quem faz barco antes, recomendamos o fim de tarde por volta das 15h30 para o pôr do sol).</p>
+                <p><strong>Capacidade e condução:</strong> Passeio guiado (não é aluguel), conduzido por motoristas autorizados pelo Contrans da Guarda Municipal. Limite máximo regulamentado de 4 pessoas por buggy, contando crianças.</p>
+              </div>
+
               <div class="tour-footer">
                 <div class="tour-price-box">
-                  <span class="price-label">Vagas e horários</span>
-                  <span class="price-value">Sob consulta</span>
+                  <span class="price-label">Passeio guiado</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
                 </div>
-                <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Quero+reservar+o+Passeio+de+Quadriciclo+4x4+em+Arraial." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Passeio%20de%20Buggy%20Roteiro%20de%204%20Praias." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                  <span>Reservar Quadriciclo</span>
+                  <span>Pedir Orçamento</span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- PASSEIO 3: BUGGY PELAS PRAIAS & DUNAS -->
-          <article class="tour-card">
-            <div class="tour-card-media">
-              <img src="Fotos sessão Catálogo de Aventuras/Passeio de Buggy pelas Praias & Dunas 2.jpeg" alt="Passeio de Buggy pelas Praias & Dunas" class="tour-card-img" loading="lazy">
-              <div class="tour-media-gradient"></div>
-              <div class="tour-duration-pill">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>2h a 2h30 de Passeio</span>
-              </div>
-            </div>
-            <div class="tour-body">
-              <h3 class="tour-title">Passeio de Buggy pelas Praias &amp; Dunas</h3>
-              <p class="tour-desc">Percorra os mirantes e praias de Arraial em buggy aberto com paradas para fotos no Pontal do Atalaia, Praia Grande e Lagoa Vermelha.</p>
-              
-              <span class="tour-highlights-title">Roteiro completo</span>
-              <ul class="tour-features-list">
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Parada no mirante do Pontal do Atalaia para fotos</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Trecho pela Praia Grande com paradas nas dunas</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Passagem pela Lagoa Vermelha e área de restinga</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Bugueiro credenciado com conhecimento da rota local</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Roteiro tranquilo indicado para famílias e crianças</span>
-                </li>
-              </ul>
-
-              <div class="tour-footer">
-                <div class="tour-price-box">
-                  <span class="price-label">Vagas e horários</span>
-                  <span class="price-value">Sob consulta</span>
-                </div>
-                <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Gostaria+de+agendar+o+Passeio+de+Buggy+em+Arraial+do+Cabo." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                  <span>Reservar Buggy</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PASSEIO 4: SUPER COMBO 360° (BARCO + QUADRI OU BUGGY) -->
+          <!-- 4. COMBO DE BARCO + BUGGY -->
           <article class="tour-card tour-card--featured-combo">
-            <div class="tour-combo-split">
-              <div class="combo-side">
-                <img src="Fotos sessão Catálogo de Aventuras/Passeio de Barco Tradicional com Toboágua.avif" alt="Passeio de Barco no Combo">
-                <span class="combo-tag mar">Mar</span>
-              </div>
-              <div class="combo-divider-line"></div>
-              <div class="combo-side">
-                <img src="Fotos sessão Catálogo de Aventuras/Passeio de Quadriciclo Off-Road 4x4.avif" alt="Passeio de Quadriciclo no Combo">
-                <span class="combo-tag terra">Terra</span>
-              </div>
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/13be0eaf-ba88-4d38-dd68-0ee8bf082a00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/820a95e5-16ee-4857-e836-4c73092a1400/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/5559ad71-af00-490d-3bd3-49113f075f00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/54eafc7f-3fda-4c74-16bd-ecdf01b8f400/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/71aedaa1-ff19-460f-4385-d2b2310d1b00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/b530db3a-5b0b-483f-8edf-922c3466ad00/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/13be0eaf-ba88-4d38-dd68-0ee8bf082a00/public" alt="Combo de Barco e Buggy em Arraial do Cabo" class="tour-card-img" loading="lazy">
               <div class="tour-media-gradient"></div>
               <span class="tour-badge">Combo Mar e Terra</span>
               <div class="tour-duration-pill">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>5h a 6h (dia completo)</span>
+                <span>Barco (4h) + Buggy</span>
               </div>
             </div>
             <div class="tour-body">
-              <h3 class="tour-title">Super Combo 360° (Barco + Quadriciclo ou Buggy)</h3>
-              <p class="tour-desc">Faça o passeio de barco pela manhã e o quadriciclo ou buggy à tarde no mesmo dia, com horário coordenado entre os dois embarques.</p>
-              
-              <span class="tour-highlights-title">O que está incluso</span>
+              <h3 class="tour-title">Combo de Barco + Buggy</h3>
+              <p class="tour-desc">Combine o roteiro completo em embarcação de 2 andares (até 80 passageiros) com o passeio de buggy pelas praias e mirantes.</p>
+
+              <span class="tour-highlights-title">Roteiro do barco + buggy</span>
               <ul class="tour-features-list">
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Passeio de barco completo pela manhã com toboágua e Ilha do Farol</span>
+                  <span>Ilha do Farol (20 a 30 min) e Prainhas do Pontal (40 a 50 min, conforme Marinha)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Quadriciclo 4x4 ou buggy nas dunas à tarde até o pôr do sol</span>
+                  <span>Enseada da Praia do Forno (20 a 30 min para uso do toboágua)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Intervalo livre entre os roteiros para almoço</span>
+                  <span>Fenda de Nossa Senhora, Gruta Azul, Perfil do Gorila e Pedra do Meteorito</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Tarifa reduzida ao fechar os dois passeios juntos</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Saída e apoio centralizados na agência da Praia dos Anjos</span>
+                  <span>Passeio de buggy coordenado em seguida pelos mirantes e praias</span>
                 </li>
               </ul>
 
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver estrutura, taxa de embarque e inclusos</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Taxa e embarque:</strong> Taxa de embarque do Porto Municipal (<strong>R$ 15,00</strong> em dinheiro) não inclusa. Horários de embarque confirmados via WhatsApp.</p>
+                <p><strong>Incluso no barco:</strong> Água, animador, guia durante o passeio, escorrego do 2º piso até a água, Flex Boat para desembarque, Wi-Fi, som, coletes emergenciais e esportivos, espaguetes/boias e banheiros masculino e feminino.</p>
+                <p><strong>À parte:</strong> Bar a bordo (espetos e drinks) e serviço de fotógrafo terceirizado negociado no dia.</p>
+              </div>
+
               <div class="tour-footer">
                 <div class="tour-price-box">
-                  <span class="price-label">Tarifa de combo</span>
-                  <span class="price-value">Sob consulta</span>
+                  <span class="price-label">Pacote combinado</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
                 </div>
-                <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Quero+saber+mais+sobre+o+Combo+Completo+360+Graus+(Barco+%2B+Quadri%2FBuggy)+com+desconto!" target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Combo%20de%20Barco%20%2B%20Buggy." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                  <span>Reservar Combo</span>
+                  <span>Pedir Orçamento</span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- PASSEIO 5: LANCHA PRIVATIVA VIP -->
+          <!-- 5. BATE E VOLTA RIO X ARRAIAL -->
           <article class="tour-card">
-            <div class="tour-card-media">
-              <img src="Fotos sessão Catálogo de Aventuras/Passeio de Lancha Privativa VIP.jpeg" alt="Passeio de Lancha Privativa VIP" class="tour-card-img" loading="lazy">
+            <div class="tour-card-media" data-carousel data-photos="Fotos sessão Catálogo de Aventuras/bate-e-volta-rj-arraial.jpg|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/a7e1537c-63a1-4245-583b-e68982b6bc00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/7ea69aad-55cf-43b2-c913-48e24d7e5700/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/1a5ccbad-2845-41f8-94be-9419de585d00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/7616cf10-a259-4c55-7875-5c1b414c4e00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/5d49e94d-fc72-484c-c6b8-955d9cf33100/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/1821e222-524f-4f17-5dd8-0ac7bca95500/public">
+              <img src="Fotos sessão Catálogo de Aventuras/bate-e-volta-rj-arraial.jpg" alt="Bate e Volta Rio de Janeiro (Cristo Redentor) para Arraial do Cabo" class="tour-card-img" loading="lazy">
               <div class="tour-media-gradient"></div>
               <div class="tour-duration-pill">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>Roteiro &amp; Tempo Personalizados</span>
+                <span>Saída Rio · Ônibus + Barco + Almoço</span>
               </div>
             </div>
             <div class="tour-body">
-              <h3 class="tour-title">Passeio de Lancha Privativa VIP</h3>
-              <p class="tour-desc">Lancha rápida privativa para 6 a 16 pessoas com marinheiro habilitado, churrasqueira, cooler com gelo e roteiro no seu ritmo.</p>
-              
-              <span class="tour-highlights-title">Comodidades inclusas</span>
+              <h3 class="tour-title">Bate e Volta Rio x Arraial do Cabo</h3>
+              <p class="tour-desc">Pacote no mesmo dia saindo da Zona Sul e Centro do Rio em ônibus de 46 lugares, com guia bilíngue, passeio de barco em escuna (4h) e almoço buffet livre.</p>
+
+              <span class="tour-highlights-title">O que está incluso</span>
               <ul class="tour-features-list">
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Você escolhe as paradas e o tempo em cada praia</span>
+                  <span>Transporte ida e volta em ônibus de 46 lugares com guia bilíngue</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Cooler com gelo, som Bluetooth e churrasqueira a bordo</span>
+                  <span>Passeio de barco (4h): Ilha do Farol (1h), Praia do Forno e panorâmico nas Prainhas, Gruta Azul, Meteorito, Fenda e Gorila</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Marinheiro habilitado durante todo o passeio</span>
+                  <span>Água e frutas inclusas na escuna (80 lugares) + almoço buffet livre após o passeio</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Acesso a enseadas e pontos mais reservados</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Lanchas disponíveis para grupos de 6 a 16 pessoas</span>
+                  <span>Previsão de embarque de retorno às 17h30/18h (crianças de colo de 0 a 5 anos isentas)</span>
                 </li>
               </ul>
 
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver embarques no Rio, taxas e regras climáticas</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Taxas não inclusas:</strong> Taxa da Marinha de <strong>R$ 15,00</strong> (em dinheiro no píer) e transbordo Jardineira/Táxi até o porto de <strong>R$ 20,00</strong> por pessoa.</p>
+                <p><strong>Embarques no Rio:</strong> Leblon (6h45), Ipanema (6h55), Copacabana (7h e 8h), Leme (8h), Botafogo Praia Shopping (8h10), Flamengo (8h20) e Centro (8h30). Confirme o horário em datas especiais e alta temporada.</p>
+                <p><strong>Observações importantes:</strong> Desembarque nas Prainhas do Pontal temporariamente proibido. Se a Marinha cancelar o barco pela manhã por clima, o passeio náutico é convertido em trilhas até as praias próximas ou táxi carro/barco. Pagamento do restante no dia via Pix, dinheiro ou cartão (+5% da máquina). Feriados sem horário exato de retorno devido ao trânsito.</p>
+              </div>
+
               <div class="tour-footer">
                 <div class="tour-price-box">
-                  <span class="price-label">Orçamento personalizado</span>
-                  <span class="price-value">Sob consulta</span>
+                  <span class="price-label">Saindo do Rio</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
                 </div>
-                <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Gostaria+de+solicitar+um+or%C3%A7amento+para+Lancha+Privativa+VIP." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Bate%20e%20Volta%20Rio%20x%20Arraial%20do%20Cabo." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                  <span>Orçar Lancha</span>
+                  <span>Pedir Orçamento</span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- PASSEIO 6: MERGULHO DE BATISMO COM INSTRUTOR -->
+          <!-- 6. PASSEIO DE QUADRICICLO -->
           <article class="tour-card">
-            <div class="tour-card-media">
-              <img src="Fotos sessão Catálogo de Aventuras/Mergulho de Batismo com Instrutor 2.jpg" alt="Mergulho de Batismo com Instrutor" class="tour-card-img" loading="lazy">
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/636e73e6-006c-4551-38b3-d464c162f900/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/54275d28-85a0-4167-3f63-0898e494a700/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/939fff51-2a85-491f-f226-51901adc8700/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/e2abc692-d740-4718-9654-c33aeeebed00/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/636e73e6-006c-4551-38b3-d464c162f900/public" alt="Passeio de Quadriciclo em Arraial do Cabo" class="tour-card-img" loading="lazy">
               <div class="tour-media-gradient"></div>
               <div class="tour-duration-pill">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>3h a 4h com Fotos Subaquáticas</span>
+                <span>2h a 2h30 · Até 2 pessoas</span>
               </div>
             </div>
             <div class="tour-body">
-              <h3 class="tour-title">Mergulho de Batismo com Instrutor</h3>
-              <p class="tour-desc">Mergulhe acompanhado 1 para 1 por um instrutor credenciado, com equipamento completo e registro em fotos mesmo sem saber nadar.</p>
-              
-              <span class="tour-highlights-title">O que está incluso</span>
+              <h3 class="tour-title">Passeio de Quadriciclo</h3>
+              <p class="tour-desc">Pilote seu próprio quadriciclo (até 2 pessoas por máquina) pelas trilhas das Salinas, lagoas e Praia Grande, com opção de pôr do sol às 15h.</p>
+
+              <span class="tour-highlights-title">Roteiro e horários</span>
               <ul class="tour-features-list">
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Instrutor individual (1 para 1) acompanhando na água</span>
+                  <span>Trilhas das Salinas, 1 praia e Lago do Meio</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Roupa de neoprene, máscara, nadadeiras e cilindro inclusos</span>
+                  <span>Enseada do Gabriel e Pedreira (conforme condições da trilha)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Observação de tartarugas marinhas, arraias e peixes tropicais</span>
+                  <span>Praia Grande (saída das 15h com finalização no pôr do sol)</span>
                 </li>
                 <li class="tour-feature-item">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Fotos subaquáticas em alta resolução inclusas</span>
-                </li>
-                <li class="tour-feature-item">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                  <span>Orientação teórica e prática antes de entrar na água</span>
+                  <span>Horários de saída: 08h, 10h, 13h e 15h</span>
                 </li>
               </ul>
 
+              <div class="tour-fee-note">
+                Regras obrigatórias: <strong>CNH categoria B</strong> para o condutor, sapato fechado para condutor e garupa, e crianças somente a partir de 10 anos.
+              </div>
+
               <div class="tour-footer">
                 <div class="tour-price-box">
-                  <span class="price-label">Vagas e horários</span>
-                  <span class="price-value">Sob consulta</span>
+                  <span class="price-label">Até 2 pessoas</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
                 </div>
-                <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Quero+agendar+um+Mergulho+de+Batismo+em+Arraial+do+Cabo." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Passeio%20de%20Quadriciclo." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                  <span>Agendar Mergulho</span>
+                  <span>Pedir Orçamento</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. MERGULHO DE CILINDRO -->
+          <article class="tour-card">
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/f58d50ae-b949-4bc7-ef13-b53b928f2800/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/772a6517-2504-4c97-5343-cb7b8fec8200/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/8024ab0e-f0cb-4c5c-81c0-bb1419784300/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/f58d50ae-b949-4bc7-ef13-b53b928f2800/public" alt="Mergulho de Cilindro com instrutor" class="tour-card-img" loading="lazy">
+              <div class="tour-media-gradient"></div>
+              <div class="tour-duration-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>3h a 3h30 total · 25 a 40 min submerso</span>
+              </div>
+            </div>
+            <div class="tour-body">
+              <h3 class="tour-title">Mergulho de Cilindro</h3>
+              <p class="tour-desc">Experiência guiada com equipamento completo, 1 cilindro individual e instrutor acompanhando de perto. Não precisa saber nadar e inclui lanche a bordo.</p>
+
+              <span class="tour-highlights-title">Como funciona</span>
+              <ul class="tour-features-list">
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Briefing básico de segurança e adaptação antes de submergir</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>25 a 40 min submerso (varia conforme consumo de ar de cada pessoa)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Pontos de mergulho: Ilha dos Porcos, Praia do Forno ou Abobrinha (conforme visibilidade)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Equipamento completo, monitoria do instrutor e lanche inclusos</span>
+                </li>
+              </ul>
+
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver taxa portuária e contraindicações</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Taxa e extras:</strong> Taxa portuária da Marinha de <strong>R$ 15,00</strong> ao embarcar (dinheiro ou Pix no guichê do porto). Fotografia subaquática contratada à parte no check-in.</p>
+                <p><strong>Restrições de saúde e segurança:</strong> Não podem mergulhar mulheres grávidas, pessoas com cirurgias graves recentes (menos de 5 meses) e crianças abaixo de 10 anos.</p>
+                <p><strong>Viagem de avião:</strong> Após o mergulho de cilindro, é obrigatório aguardar 24 horas antes de viajar de avião.</p>
+              </div>
+
+              <div class="tour-footer">
+                <div class="tour-price-box">
+                  <span class="price-label">Equipamento incluso</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
+                </div>
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Mergulho%20de%20Cilindro." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                  <span>Pedir Orçamento</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. PASSEIO DE LANCHA (VENTURA 30 PÉS) -->
+          <article class="tour-card">
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/1c4fc590-8bd3-42a7-5ee8-229e3c8e7d00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/329714ea-9b41-4d97-5eef-3ad3eb7b9900/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/fa2b1a20-e114-46c8-1f7f-cce790a85d00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/8a4c1a24-696c-46f8-39b0-2dcc35c0d400/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/bd4a6d6a-fb36-4aab-c2e0-6965d253ac00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/007768a4-065d-469b-36d9-2878dc158100/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/1c4fc590-8bd3-42a7-5ee8-229e3c8e7d00/public" alt="Passeio de Lancha Ventura 30 pés" class="tour-card-img" loading="lazy">
+              <div class="tour-media-gradient"></div>
+              <div class="tour-duration-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>10h às 16h · Até 15 passageiros</span>
+              </div>
+            </div>
+            <div class="tour-body">
+              <h3 class="tour-title">Passeio de Lancha (Ventura 30 pés)</h3>
+              <p class="tour-desc">Lancha de grande porte (Ventura 30 pés, ano 2021) para até 15 passageiros, saindo do Costa Azul Iate Clube (em frente à Rua dos Biquínis).</p>
+
+              <span class="tour-highlights-title">Roteiro Cabo Frio &amp; estrutura</span>
+              <ul class="tour-features-list">
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Forte São Mateus, Ilha dos Papagaios e Praia do Forte</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Ilha do Japonês com parada para almoço (marinheiro pode fazer churrasco)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Banheiro, som Bluetooth, chuveirinho de água doce, cooler e churrasqueira</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Gelo, carvão, combustível e marinheiro já inclusos</span>
+                </li>
+              </ul>
+
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Sobre roteiro estendido até Arraial do Cabo</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Roteiro Cabo Frio vs. Arraial:</strong> O roteiro acima contempla Cabo Frio. A ida a Arraial do Cabo é consultada conforme condições do mar e regras da reserva extrativista.</p>
+                <p><strong>Regra em Arraial:</strong> Em Arraial do Cabo a visita de lancha é apenas contemplativa (é proibido desembarcar nas praias de Arraial), retornando depois para almoço na Ilha do Japonês.</p>
+              </div>
+
+              <div class="tour-footer">
+                <div class="tour-price-box">
+                  <span class="price-label">Lancha 30 pés</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
+                </div>
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Passeio%20de%20Lancha." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                  <span>Pedir Orçamento</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. PASSEIO PRIVATIVO - BARCO PARA ATÉ 20 PESSOAS -->
+          <article class="tour-card">
+            <div class="tour-card-media" data-carousel data-photos="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/482b58c1-1e6a-4dd0-3b3e-c5593d628100/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/76a96c99-e4a9-472d-8774-eb1cc8c94200/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/8817ff7e-7b01-4f31-e0f7-d7c94f767700/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/6e020463-a33d-4caa-32f0-e649ae422700/public">
+              <img src="https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/482b58c1-1e6a-4dd0-3b3e-c5593d628100/public" alt="Passeio Privativo Barco Open Bar para até 20 pessoas" class="tour-card-img" loading="lazy">
+              <div class="tour-media-gradient"></div>
+              <div class="tour-duration-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>4h · Privativo até 20 pessoas</span>
+              </div>
+            </div>
+            <div class="tour-body">
+              <h3 class="tour-title">Passeio Privativo - Barco para até 20 Pessoas</h3>
+              <p class="tour-desc">Embarcação de médio porte exclusiva para o seu grupo (até 20 pessoas), com open bar de água, refrigerante e caipirinha, além de churrasqueira e gelo.</p>
+
+              <span class="tour-highlights-title">Roteiro completo</span>
+              <ul class="tour-features-list">
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Ilha do Farol (30 min) e Prainhas do Pontal (50 min)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Enseada da Praia do Forno (20 min para mergulho)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Fenda de Nossa Senhora, Gruta Azul, Perfil do Gorila e Pedra do Meteorito</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Churrasqueira, gelo, Wi-Fi, som, banheiro, coletes e espaguetes</span>
+                </li>
+              </ul>
+
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver horários, taxa de embarque e orientações</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Taxa e ponto de embarque:</strong> Taxa de embarque do Porto Municipal de <strong>R$ 15,00</strong> (paga apenas em dinheiro no píer). Embarque no Píer na areia da Praia dos Anjos.</p>
+                <p><strong>Check-in (verão / alta temporada):</strong> Manhã às 8h ou tarde às 13h (horário negociável se houver apenas um passeio no dia). É obrigatório confirmar o horário 1 dia antes.</p>
+                <p><strong>Embarque e vistorias:</strong> Chegue no horário marcado no Píer na areia da Praia dos Anjos evitando atrasos de trânsito. Podem ocorrer pequenos atrasos devido às vistorias da Marinha do Brasil.</p>
+              </div>
+
+              <div class="tour-footer">
+                <div class="tour-price-box">
+                  <span class="price-label">Grupo exclusivo</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
+                </div>
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Passeio%20Privativo%20-%20Barco%20para%20at%C3%A9%2020%20Pessoas." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                  <span>Pedir Orçamento</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. BARCO MÉDIO OPEN BAR -->
+          <article class="tour-card">
+            <div class="tour-card-media" data-carousel data-photos="https://barcobigutur.com.br/wp-content/webp-express/webp-images/uploads/2026/08/toboagua-bigutur-768x1024.jpg.webp|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/f709cefc-0936-4150-3c2f-d23569b92d00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/d7a6f445-ae5d-4dff-51e5-723d814d00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/28b8fd6c-9a5d-4872-21d0-e86332f7eb00/public|https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/af420391-9fe1-4a9c-ab9f-5e9b972fde00/public">
+              <img src="https://barcobigutur.com.br/wp-content/webp-express/webp-images/uploads/2026/08/toboagua-bigutur-768x1024.jpg.webp" alt="Barco Médio Open Bar com toboágua" class="tour-card-img" loading="lazy">
+              <div class="tour-media-gradient"></div>
+              <div class="tour-duration-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>4h · Médio porte (até 35 pessoas)</span>
+              </div>
+            </div>
+            <div class="tour-body">
+              <h3 class="tour-title">Barco Médio Open Bar</h3>
+              <p class="tour-desc">Embarcação de médio porte para até 35 pessoas com toboágua, Flex Boat para desembarque e cortesia de água, refrigerante e caipirinha.</p>
+
+              <span class="tour-highlights-title">Roteiro completo</span>
+              <ul class="tour-features-list">
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Ilha do Farol (20 a 30 min) e Prainhas do Pontal (40 a 50 min)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Enseada da Praia do Forno (20 min para mergulhar do barco)</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Fenda de Nossa Senhora, Gruta Azul, Perfil do Gorila e Pedra do Meteorito</span>
+                </li>
+                <li class="tour-feature-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Toboágua, Wi-Fi, som, 2 tipos de coletes, espaguetes e banheiro</span>
+                </li>
+              </ul>
+
+              <button type="button" class="tour-details-toggle" onclick="toggleTourDetails(this)" aria-expanded="false">
+                <span>Ver check-in, taxa de embarque e crianças</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="tour-extra-details">
+                <p><strong>Taxa e política infantil:</strong> Taxa de embarque do Píer da Praia de <strong>R$ 15,00</strong> (paga apenas em dinheiro no píer). Crianças: 0 a 5 anos isentas, 6 a 9 meia, 10+ inteira.</p>
+                <p><strong>Check-in (verão / alta temporada):</strong> Manhã às 10h na Praia dos Anjos (ponto de encontro confirmado pelo WhatsApp 1 dia antes).</p>
+                <p><strong>Embarque e estacionamento:</strong> Embarque pela areia da Praia dos Anjos (Píer ABTEPAC, 2 min caminhando). Não temos estacionamento; o bairro residencial possui vagas nas ruas laterais. Bar a bordo (espetos e drinks) à parte.</p>
+              </div>
+
+              <div class="tour-footer">
+                <div class="tour-price-box">
+                  <span class="price-label">Open bar cortesia</span>
+                  <span class="price-value">Orçamento no WhatsApp</span>
+                </div>
+                <a href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20passeio%20Barco%20M%C3%A9dio%20Open%20Bar." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                  <span>Pedir Orçamento</span>
                 </a>
               </div>
             </div>
@@ -2165,65 +2701,125 @@
       </div>
     </section>
 
-    <!-- SIMULADOR INTERATIVO (ESTÉTICA VOUCHER DE EMBARQUE) -->
+    <!-- SIMULADOR DE ORÇAMENTO MULTI-ATIVIDADES -->
     <section class="simulator-section" id="simulador">
       <div class="container">
         <div class="section-header-editorial">
-          <span class="section-kicker">Monte seu Roteiro</span>
-          <h2 class="section-title">Simule seu passeio em 360 Graus</h2>
-          <p class="section-subtitle">Escolha o passeio, a data e o número de pessoas para enviar o pedido pronto no nosso WhatsApp.</p>
+          <span class="section-kicker">Monte seu Orçamento</span>
+          <h2 class="section-title">Selecione os passeios e datas da sua viagem</h2>
+          <p class="section-subtitle">Marque as atividades que deseja fazer, escolha a data de cada uma e informe a quantidade de pessoas para receber o orçamento no WhatsApp.</p>
         </div>
 
         <div class="simulator-card">
           <div class="sim-form-side">
-            <div class="form-group">
-              <label class="form-label" for="calcTour">Selecione o passeio principal</label>
-              <select id="calcTour" class="form-control" onchange="updateSummary()">
-                <option value="Passeio de Barco Tradicional com Toboágua" selected>Passeio de Barco Tradicional com Toboágua</option>
-                <option value="Passeio de Quadriciclo Off-Road 4x4">Passeio de Quadriciclo Off-Road 4x4</option>
-                <option value="Passeio de Buggy pelas Praias & Dunas">Passeio de Buggy pelas Praias &amp; Dunas</option>
-                <option value="Super Combo 360° (Barco + Quadriciclo/Buggy)">Super Combo 360° (Barco + Quadriciclo ou Buggy)</option>
-                <option value="Lancha Privativa VIP">Lancha Privativa VIP</option>
-                <option value="Mergulho de Batismo com Instrutor">Mergulho de Batismo com Instrutor</option>
-              </select>
+            <label class="form-label" style="margin-bottom: 10px;">1. Escolha os passeios e a data de cada um</label>
+            <div class="sim-activities-list" id="simActivitiesList">
+              <div class="sim-activity-row selected">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Passeio de Barco Toboágua" checked onchange="onTourToggle(this)">
+                  <span>Passeio de Barco Toboágua</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Passeio de Barco Toboágua" onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Passeio de Buggy Arubinha" onchange="onTourToggle(this)">
+                  <span>Passeio de Buggy Arubinha</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Passeio de Buggy Arubinha" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Passeio de Buggy Roteiro de 4 Praias" onchange="onTourToggle(this)">
+                  <span>Passeio de Buggy Roteiro de 4 Praias</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Passeio de Buggy Roteiro de 4 Praias" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Combo de Barco + Buggy" onchange="onTourToggle(this)">
+                  <span>Combo de Barco + Buggy</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Combo de Barco + Buggy" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Bate e Volta Rio x Arraial do Cabo" onchange="onTourToggle(this)">
+                  <span>Bate e Volta Rio x Arraial do Cabo</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Bate e Volta Rio x Arraial do Cabo" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Passeio de Quadriciclo" onchange="onTourToggle(this)">
+                  <span>Passeio de Quadriciclo</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Passeio de Quadriciclo" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Mergulho de Cilindro" onchange="onTourToggle(this)">
+                  <span>Mergulho de Cilindro</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Mergulho de Cilindro" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Passeio de Lancha (Ventura 30 pés)" onchange="onTourToggle(this)">
+                  <span>Passeio de Lancha (Ventura 30 pés)</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Passeio de Lancha" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Passeio Privativo - Barco para até 20 Pessoas" onchange="onTourToggle(this)">
+                  <span>Passeio Privativo - Barco até 20 Pessoas</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Passeio Privativo Barco até 20 Pessoas" disabled onchange="updateSummary()">
+              </div>
+
+              <div class="sim-activity-row">
+                <label class="sim-activity-label">
+                  <input type="checkbox" class="sim-tour-check" value="Barco Médio Open Bar" onchange="onTourToggle(this)">
+                  <span>Barco Médio Open Bar</span>
+                </label>
+                <input type="date" class="sim-activity-date" aria-label="Data para Barco Médio Open Bar" disabled onchange="updateSummary()">
+              </div>
             </div>
 
             <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="calcAdults">Adultos (10+ anos)</label>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="calcAdults">2. Adultos (10+ anos)</label>
                 <select id="calcAdults" class="form-control" onchange="updateSummary()">
-                  <option value="1">1 Pessoa</option>
-                  <option value="2" selected>2 Pessoas</option>
-                  <option value="3">3 Pessoas</option>
-                  <option value="4">4 Pessoas</option>
-                  <option value="5">5 Pessoas</option>
-                  <option value="6+">6 ou mais (Grupo)</option>
+                  <option value="1">1 Adulto</option>
+                  <option value="2" selected>2 Adultos</option>
+                  <option value="3">3 Adultos</option>
+                  <option value="4">4 Adultos</option>
+                  <option value="5">5 Adultos</option>
+                  <option value="6">6 Adultos</option>
+                  <option value="7">7 Adultos</option>
+                  <option value="8">8 Adultos</option>
+                  <option value="9">9 Adultos</option>
+                  <option value="10+">10 ou mais (Grupo)</option>
                 </select>
               </div>
 
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" for="calcKids">Crianças (0 a 9 anos)</label>
                 <select id="calcKids" class="form-control" onchange="updateSummary()">
                   <option value="0" selected>Nenhuma</option>
                   <option value="1">1 Criança</option>
                   <option value="2">2 Crianças</option>
-                  <option value="3+">3 ou mais</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="calcDate">Data prevista</label>
-                <input type="date" id="calcDate" class="form-control" onchange="updateSummary()">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="calcPeriod">Período preferido</label>
-                <select id="calcPeriod" class="form-control" onchange="updateSummary()">
-                  <option value="Manhã (Mar mais calmo)" selected>Manhã (Mar mais calmo)</option>
-                  <option value="Tarde (Pôr do Sol)">Tarde (Pôr do Sol)</option>
-                  <option value="Dia Inteiro (Combo)">Dia Inteiro (Combo)</option>
+                  <option value="3">3 Crianças</option>
+                  <option value="4+">4 ou mais</option>
                 </select>
               </div>
             </div>
@@ -2232,37 +2828,33 @@
           <div class="sim-summary-box">
             <div>
               <div class="sim-summary-header">
-                <h3 class="sim-summary-title">Resumo do Roteiro</h3>
-                <span class="sim-voucher-tag">Pré-reserva</span>
+                <h3 class="sim-summary-title">Resumo do Orçamento</h3>
+                <span class="sim-voucher-tag" id="sumCountTag">1 passeio</span>
               </div>
-              <ul class="sim-summary-list">
-                <li class="sim-summary-item">
-                  <span>Passeio</span>
-                  <span id="sumTour">Passeio de Barco Tradicional com Toboágua</span>
+
+              <ul class="sim-selected-items" id="sumSelectedList">
+                <li class="sim-selected-item">
+                  <strong>Passeio de Barco Toboágua</strong>
+                  <span>Data a definir</span>
                 </li>
+              </ul>
+
+              <ul class="sim-summary-list" style="margin-bottom: 18px;">
                 <li class="sim-summary-item">
                   <span>Passageiros</span>
                   <span id="sumPeople">2 Adultos</span>
                 </li>
                 <li class="sim-summary-item">
-                  <span>Período</span>
-                  <span id="sumPeriod">Manhã</span>
-                </li>
-                <li class="sim-summary-item">
-                  <span>Data</span>
-                  <span id="sumDate">A definir</span>
-                </li>
-                <li class="sim-summary-item">
-                  <span>Embarque</span>
-                  <span>Praia dos Anjos</span>
+                  <span>Atendimento</span>
+                  <span>WhatsApp (22) 99920-8573</span>
                 </li>
               </ul>
             </div>
 
             <div class="sim-ticket-cut">
-              <a id="btnSimuladorWhats" href="https://wa.me/5522999208573?text=Ol%C3%A1%20Denis%20e%20equipe%20Arraial%20360%20Graus!%20Montei%20meu%20roteiro%20pelo%20site..." target="_blank" rel="noopener noreferrer" class="btn-sim-whatsapp">
+              <a id="btnSimuladorWhats" href="https://wa.me/5522999208573?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20um%20or%C3%A7amento..." target="_blank" rel="noopener noreferrer" class="btn-sim-whatsapp">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
-                <span>Consultar Vagas no WhatsApp</span>
+                <span>Pedir Orçamento no WhatsApp</span>
               </a>
             </div>
           </div>
@@ -2368,13 +2960,13 @@
           <div class="review-card">
             <div>
               <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
-              <p class="review-text">"Fizemos o passeio de barco com o toboágua em família e valeu muito. A equipe ajudou minha mãe a descer no bote na Ilha do Farol e a água estava bem clara."</p>
+              <p class="review-text">"Passeio de Buggy maravilhoso! O Denis foi muito atencioso e ainda tirou fotos lindas nos ajudando com as poses. A beleza do lugar é incrível. Super recomendo."</p>
             </div>
             <div class="reviewer-info">
-              <div class="reviewer-avatar">MS</div>
+              <div class="reviewer-avatar">AM</div>
               <div class="reviewer-meta">
-                <h4>Mariana Santos</h4>
-                <span>Belo Horizonte, MG</span>
+                <h4>Adna Mariano</h4>
+                <span>Avaliação no Google · 5,0</span>
               </div>
             </div>
           </div>
@@ -2382,13 +2974,13 @@
           <div class="review-card">
             <div>
               <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
-              <p class="review-text">"Fechamos o combo de barco de manhã e quadriciclo à tarde. Deu tempo de almoçar tranquilo entre os dois, sem correria e com tudo combinado pelo WhatsApp."</p>
+              <p class="review-text">"Excelente atendimento, foi uma ótima experiência. Fomos atendidos pelo Denis, mostrou os principais pontos da cidade, indicou bons restaurantes. Passeio muito bom de Buggy e de barco."</p>
             </div>
             <div class="reviewer-info">
-              <div class="reviewer-avatar">RO</div>
+              <div class="reviewer-avatar">AF</div>
               <div class="reviewer-meta">
-                <h4>Rodrigo Oliveira</h4>
-                <span>São Paulo, SP</span>
+                <h4>Allan Frederico Cotta Ponciano</h4>
+                <span>Avaliação no Google · 5,0</span>
               </div>
             </div>
           </div>
@@ -2396,13 +2988,13 @@
           <div class="review-card">
             <div>
               <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
-              <p class="review-text">"O passeio de buggy passou pelos mirantes do Pontal e pelas dunas da Praia Grande. O motorista parou nos pontos bons para foto e chegou no horário combinado."</p>
+              <p class="review-text">"Passeio de Barco e buggy para Lagoa Figueira e Ponta de Alcaira. Denis, agente prestativo, atencioso e fotógrafo, pensando nas melhores poses, que até uma amiga perdeu o medo de andar de buggy, obrigada!"</p>
             </div>
             <div class="reviewer-info">
-              <div class="reviewer-avatar">CL</div>
+              <div class="reviewer-avatar">AO</div>
               <div class="reviewer-meta">
-                <h4>Camila Lima</h4>
-                <span>Rio de Janeiro, RJ</span>
+                <h4>Ariane Onohara</h4>
+                <span>Avaliação no Google · 5,0</span>
               </div>
             </div>
           </div>
@@ -2410,16 +3002,28 @@
           <div class="review-card">
             <div>
               <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
-              <p class="review-text">"Nunca tinha mergulhado antes e fiquei com receio, mas o instrutor foi comigo o tempo todo. Conseguimos ver tartaruga bem de perto na Praia do Forno."</p>
+              <p class="review-text">"Passeio espetacular, vale super a pena. O Denis é um excelente guia e muito prestativo. Amamos e super recomendo ele."</p>
             </div>
             <div class="reviewer-info">
-              <div class="reviewer-avatar">FA</div>
+              <div class="reviewer-avatar">G1</div>
               <div class="reviewer-meta">
-                <h4>Felipe Albuquerque</h4>
-                <span>Curitiba, PR</span>
+                <h4>Grupo 1114</h4>
+                <span>Avaliação no Google · 5,0</span>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="reviews-cta-wrap">
+          <a href="https://share.google/mSqN0hXSdCfnIdnKF" target="_blank" rel="noopener noreferrer" class="btn-google-review">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.11A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.11z"/>
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
+            </svg>
+            <span>Deixar Avaliação no Google</span>
+          </a>
         </div>
       </div>
     </section>
@@ -2472,21 +3076,21 @@
 
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
-                <span>É necessário ter CNH para pilotar o Quadriciclo 4x4?</span>
+                <span>É necessário ter CNH para pilotar o Quadriciclo?</span>
                 <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div class="faq-answer">
-                Sim, o condutor principal do quadriciclo deve apresentar CNH válida (categoria B ou superior). Na garupa podem ir acompanhantes a partir de 7 anos.
+                Sim, é obrigatório apresentar CNH categoria B válida para pilotar o quadriciclo. Condutor e garupa devem usar sapato fechado, e crianças só podem ir a partir de 10 anos.
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
-                <span>Qual é a política para crianças?</span>
+                <span>Qual é a política para crianças e taxas portuárias?</span>
                 <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div class="faq-answer">
-                No passeio de barco, crianças de até 5 anos não pagam (no colo) e de 6 a 9 anos pagam meia tarifa. Consulte as condições para buggy e quadriciclo no WhatsApp.
+                A faixa etária varia por embarcação (0 a 4 anos no Barco Toboágua; 0 a 5 anos no Barco Médio Open Bar e Bate e Volta). A taxa de embarque do Porto/Píer (R$ 15,00) é paga no local em dinheiro antes de embarcar.
               </div>
             </div>
 
@@ -2504,20 +3108,20 @@
       </div>
     </section>
 
-    <!-- LOCALIZAÇÃO & CONTATO -->
+    <!-- ATENDIMENTO & CONTATO -->
     <section class="contact-section" id="contato">
       <div class="container">
         <div class="section-header-editorial">
-          <span class="section-kicker">Localização</span>
-          <h2 class="section-title">Nossa agência na Praia dos Anjos</h2>
-          <p class="section-subtitle">Estamos na Rua Gonçalves Dias, 39, a 2 minutos a pé do Píer de Embarque dos passeios de barco.</p>
+          <span class="section-kicker">Atendimento Online</span>
+          <h2 class="section-title">Fale com a nossa equipe</h2>
+          <p class="section-subtitle">Atendimento 100% online pelo WhatsApp para tirar dúvidas, montar seu roteiro e confirmar o ponto de embarque.</p>
         </div>
 
         <div class="contact-card">
           <div class="contact-info-side">
             <div>
-              <h3 class="contact-info-title">Atendimento Presencial e Online</h3>
-              <p class="contact-info-desc">Fale com nossa equipe para montar seu roteiro, tirar dúvidas sobre horários ou confirmar seu embarque.</p>
+              <h3 class="contact-info-title">Atendimento Exclusivamente Online</h3>
+              <p class="contact-info-desc">Fale com nossa equipe pelo WhatsApp para montar seu roteiro, tirar dúvidas sobre horários ou confirmar seu embarque.</p>
 
               <div class="contact-items-list">
                 <div class="contact-item">
@@ -2525,8 +3129,8 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                   </div>
                   <div class="contact-item-text">
-                    <h4>Endereço da Agência</h4>
-                    <p id="addressText">Rua Gonçalves Dias, 39 - Praia dos Anjos, Arraial do Cabo - RJ, CEP 28930-000</p>
+                    <h4>Região de Embarque</h4>
+                    <p>Arraial do Cabo - RJ (Praia dos Anjos e região, com orientações enviadas no WhatsApp)</p>
                   </div>
                 </div>
 
@@ -2551,25 +3155,13 @@
                 </div>
               </div>
             </div>
-
-            <div class="contact-buttons-group">
-              <button class="btn-action-outline" onclick="copyAddress()">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copiar Endereço</span>
-              </button>
-
-              <a href="https://maps.google.com/?q=Rua+Goncalves+Dias+39+Praia+dos+Anjos+Arraial+do+Cabo" target="_blank" rel="noopener noreferrer" class="btn-action-outline">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                <span>Abrir no Google Maps</span>
-              </a>
-            </div>
           </div>
 
           <div class="contact-map-side">
-            <svg class="map-pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            <h4 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">Praia dos Anjos, Arraial do Cabo</h4>
-            <p style="font-size:0.93rem; color:rgba(255,255,255,0.85); max-width:32ch; margin-bottom:22px;">A 2 minutos a pé do Píer de Embarque. Estrutura de apoio para receber você antes do passeio.</p>
-            <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Gostaria+de+ajuda+para+chegar+na+ag%C3%AAncia+Arraial+360+Graus." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve" style="background:var(--sun-gold); color:var(--sea-deep); box-shadow:none;">
+            <svg class="map-pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+            <h4 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">Atendimento 100% Online</h4>
+            <p style="font-size:0.93rem; color:rgba(255,255,255,0.85); max-width:34ch; margin-bottom:22px;">Reserve com praticidade pelo WhatsApp e receba todas as orientações de embarque direto no seu celular.</p>
+            <a href="https://wa.me/5522999208573?text=Ol%C3%A1!+Gostaria+de+ajuda+para+reservar+meu+passeio+com+a+Arraial+360+Graus." target="_blank" rel="noopener noreferrer" class="btn-tour-reserve" style="background:var(--sun-gold); color:var(--sea-deep); box-shadow:none;">
               <span>Falar com Atendente</span>
             </a>
           </div>
@@ -2606,12 +3198,12 @@
         <div>
           <h4 class="footer-heading">Passeios em Destaque</h4>
           <ul class="footer-links-list">
-            <li><a href="#passeios">Barco Tradicional com Toboágua</a></li>
-            <li><a href="#passeios">Passeio de Quadriciclo 4x4</a></li>
-            <li><a href="#passeios">Passeio de Buggy pelas Dunas</a></li>
-            <li><a href="#passeios">Super Combo Mar &amp; Terra</a></li>
-            <li><a href="#passeios">Lancha Privativa VIP</a></li>
-            <li><a href="#passeios">Mergulho de Batismo</a></li>
+            <li><a href="#passeios">Passeio de Barco Toboágua</a></li>
+            <li><a href="#passeios">Passeio de Buggy Arubinha</a></li>
+            <li><a href="#passeios">Buggy Roteiro de 4 Praias</a></li>
+            <li><a href="#passeios">Combo de Barco + Buggy</a></li>
+            <li><a href="#passeios">Bate e Volta Rio x Arraial</a></li>
+            <li><a href="#passeios">Quadriciclo, Lancha e Mergulho</a></li>
           </ul>
         </div>
 
@@ -2625,13 +3217,13 @@
             <li><a href="#roteiro">Atrações de Arraial</a></li>
             <li><a href="#avaliacoes">Depoimentos de Clientes</a></li>
             <li><a href="#faq">Dúvidas Frequentes</a></li>
-            <li><a href="#contato">Localização e contato</a></li>
+            <li><a href="#contato">Atendimento e contato</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-heading">Fale Conosco</h4>
-          <p style="font-size:0.9rem; color:#A5BED1; margin-bottom:12px;">Rua Gonçalves Dias, 39 - Praia dos Anjos, Arraial do Cabo - RJ</p>
+          <p style="font-size:0.9rem; color:#A5BED1; margin-bottom:12px;">Atendimento online · Arraial do Cabo - RJ</p>
           <p style="font-size:1.05rem; font-weight:700; color:#4ADE80; margin-bottom:12px;">
             <a href="https://wa.me/5522999208573" target="_blank" rel="noopener noreferrer">(22) 99920-8573</a>
           </p>
@@ -2687,18 +3279,82 @@
         });
       }
 
-      // 2. DATA MÍNIMA NO SIMULADOR (HOJE)
-      const dateInput = document.getElementById("calcDate");
-      if (dateInput) {
-        const today = new Date().toISOString().split("T")[0];
-        dateInput.min = today;
-      }
+      // 2. DATA MÍNIMA NAS DATAS DO SIMULADOR (HOJE)
+      const today = new Date().toISOString().split("T")[0];
+      document.querySelectorAll(".sim-activity-date").forEach(function(input) {
+        input.min = today;
+      });
+
+      // 3. INICIALIZA CARROSSÉIS DE FOTOS DOS PASSEIOS
+      initTourCarousels();
 
       // Inicializa resumo do simulador
       updateSummary();
     });
 
-    // 3. ACCORDION FAQ
+    function initTourCarousels() {
+      const carousels = document.querySelectorAll("[data-carousel]");
+      carousels.forEach(function(container) {
+        const raw = container.getAttribute("data-photos");
+        if (!raw) return;
+        const photos = raw.split("|").map(s => s.trim()).filter(Boolean);
+        if (photos.length <= 1) return;
+
+        const img = container.querySelector(".tour-card-img");
+        let index = 0;
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "tour-carousel-btn prev";
+        prevBtn.setAttribute("aria-label", "Foto anterior");
+        prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>';
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "tour-carousel-btn next";
+        nextBtn.setAttribute("aria-label", "Próxima foto");
+        nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
+
+        const dotsWrap = document.createElement("div");
+        dotsWrap.className = "tour-carousel-dots";
+
+        const dots = photos.map(function(_, i) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "tour-carousel-dot" + (i === 0 ? " active" : "");
+          dot.setAttribute("aria-label", "Ver foto " + (i + 1));
+          dot.addEventListener("click", function() {
+            goTo(i);
+          });
+          dotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        function goTo(nextIndex) {
+          index = (nextIndex + photos.length) % photos.length;
+          if (img) img.src = photos[index];
+          dots.forEach(function(d, i) {
+            d.classList.toggle("active", i === index);
+          });
+        }
+
+        prevBtn.addEventListener("click", function() { goTo(index - 1); });
+        nextBtn.addEventListener("click", function() { goTo(index + 1); });
+
+        container.appendChild(prevBtn);
+        container.appendChild(nextBtn);
+        container.appendChild(dotsWrap);
+      });
+    }
+
+    function toggleTourDetails(button) {
+      const details = button.nextElementSibling;
+      if (!details) return;
+      const isOpen = details.classList.toggle("open");
+      button.setAttribute("aria-expanded", isOpen);
+    }
+
+    // 4. ACCORDION FAQ
     function toggleFaq(button) {
       const item = button.parentElement;
       const allItems = document.querySelectorAll(".faq-item");
@@ -2715,58 +3371,91 @@
       button.setAttribute("aria-expanded", isActive);
     }
 
-    // 4. SIMULADOR INTERATIVO / ATUALIZAÇÃO DO RESUMO E LINK WHATSAPP
+    // 5. SIMULADOR MULTI-ATIVIDADES
+    function onTourToggle(checkbox) {
+      const row = checkbox.closest(".sim-activity-row");
+      const dateInput = row ? row.querySelector(".sim-activity-date") : null;
+      if (row) row.classList.toggle("selected", checkbox.checked);
+      if (dateInput) dateInput.disabled = !checkbox.checked;
+      updateSummary();
+    }
+
+    function formatDateBR(dateVal) {
+      if (!dateVal) return "Data a definir";
+      const parts = dateVal.split("-");
+      return parts.length === 3 ? parts[2] + "/" + parts[1] + "/" + parts[0] : "Data a definir";
+    }
+
     function updateSummary() {
-      const tour = document.getElementById("calcTour") ? document.getElementById("calcTour").value : "";
+      const rows = document.querySelectorAll("#simActivitiesList .sim-activity-row");
       const adults = document.getElementById("calcAdults") ? document.getElementById("calcAdults").value : "2";
       const kids = document.getElementById("calcKids") ? document.getElementById("calcKids").value : "0";
-      const dateVal = document.getElementById("calcDate") ? document.getElementById("calcDate").value : "";
-      const period = document.getElementById("calcPeriod") ? document.getElementById("calcPeriod").value : "";
-
-      const sumTour = document.getElementById("sumTour");
+      const listEl = document.getElementById("sumSelectedList");
+      const countTag = document.getElementById("sumCountTag");
       const sumPeople = document.getElementById("sumPeople");
-      const sumPeriod = document.getElementById("sumPeriod");
-      const sumDate = document.getElementById("sumDate");
       const btnWhats = document.getElementById("btnSimuladorWhats");
 
-      if (sumTour) sumTour.textContent = tour;
+      const selected = [];
+      rows.forEach(function(row) {
+        const cb = row.querySelector(".sim-tour-check");
+        const dateEl = row.querySelector(".sim-activity-date");
+        if (cb && cb.checked) {
+          selected.push({
+            name: cb.value,
+            date: formatDateBR(dateEl ? dateEl.value : "")
+          });
+        }
+      });
 
       let peopleText = adults + " Adulto" + (adults !== "1" ? "s" : "");
       if (kids && kids !== "0") {
         peopleText += " + " + kids + " Criança" + (kids !== "1" ? "s" : "");
       }
       if (sumPeople) sumPeople.textContent = peopleText;
-      if (sumPeriod) sumPeriod.textContent = period.split(" ")[0];
 
-      let formattedDate = "A definir";
-      if (dateVal) {
-        const parts = dateVal.split("-");
-        if (parts.length === 3) {
-          formattedDate = parts[2] + "/" + parts[1] + "/" + parts[0];
+      if (countTag) {
+        countTag.textContent = selected.length === 0
+          ? "Nenhum selecionado"
+          : selected.length + (selected.length === 1 ? " passeio" : " passeios");
+      }
+
+      if (listEl) {
+        listEl.innerHTML = "";
+        if (selected.length === 0) {
+          listEl.innerHTML = '<li class="sim-selected-item"><strong>Selecione pelo menos um passeio ao lado</strong><span></span></li>';
+        } else {
+          selected.forEach(function(item) {
+            const li = document.createElement("li");
+            li.className = "sim-selected-item";
+            const strong = document.createElement("strong");
+            strong.textContent = item.name;
+            const span = document.createElement("span");
+            span.textContent = item.date;
+            li.appendChild(strong);
+            li.appendChild(span);
+            listEl.appendChild(li);
+          });
         }
       }
-      if (sumDate) sumDate.textContent = formattedDate;
 
-      const whatsMsg = "Ol%C3%A1%20Denis%20e%20equipe%20Arraial%20360%20Graus!%20Montei%20meu%20roteiro%20pelo%20site:%0A%0A" +
-        "*Passeio:*%20" + encodeURIComponent(tour) + "%0A" +
-        "*Passageiros:*%20" + encodeURIComponent(peopleText) + "%0A" +
-        "*Per%C3%ADodo:*%20" + encodeURIComponent(period) + "%0A" +
-        "*Data%20Prevista:*%20" + encodeURIComponent(formattedDate) + "%0A%0A" +
-        "Gostaria%20de%20verificar%20a%20disponibilidade%20de%20vagas%20e%20valores!";
+      let whatsMsg = "Olá, vim do site e gostaria de um orçamento para ";
+      if (selected.length === 0) {
+        whatsMsg += "os passeios em Arraial do Cabo.%0AQuantidade de pessoas: " + encodeURIComponent(peopleText);
+      } else if (selected.length === 1) {
+        whatsMsg += 'o passeio "' + encodeURIComponent(selected[0].name) + '".%0A' +
+          "Data desejada: " + encodeURIComponent(selected[0].date) + "%0A" +
+          "Quantidade de pessoas: " + encodeURIComponent(peopleText);
+      } else {
+        whatsMsg = encodeURIComponent("Olá, vim do site e gostaria de um orçamento para os seguintes passeios:") + "%0A%0A";
+        selected.forEach(function(item) {
+          whatsMsg += encodeURIComponent("- " + item.name + " (Data: " + item.date + ")") + "%0A";
+        });
+        whatsMsg += "%0A" + encodeURIComponent("Quantidade de pessoas: " + peopleText);
+      }
 
       if (btnWhats) {
-        btnWhats.href = "https://wa.me/5522999208573?text=" + whatsMsg;
+        btnWhats.href = "https://wa.me/5522999208573?text=" + (selected.length === 0 || selected.length === 1 ? encodeURIComponent("Olá, vim do site e gostaria de um orçamento para ") + whatsMsg.replace("Olá, vim do site e gostaria de um orçamento para ", "") : whatsMsg);
       }
-    }
-
-    // 5. COPIAR ENDEREÇO COM TOAST
-    function copyAddress() {
-      const address = "Rua Gonçalves Dias, 39 - Praia dos Anjos, Arraial do Cabo - RJ, CEP 28930-000";
-      navigator.clipboard.writeText(address).then(() => {
-        showToast("Endereço copiado com sucesso!");
-      }).catch(() => {
-        showToast("Endereço: Rua Gonçalves Dias, 39 - Praia dos Anjos");
-      });
     }
 
     function showToast(message) {
